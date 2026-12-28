@@ -38,7 +38,7 @@ public class TrinityTrialsProxy extends Updatable.Auto implements eu.darkbot.api
 
         if (currentPass != pass) {
             pass = currentPass;
-            passSecondsLeft = currentPass == 0 ? 0 : API.readInt(currentPass + 0x30);
+            passSecondsLeft = currentPass == 0 ? 0 : API.readInt(currentPass + 0x20);
         }
         orbitalSweeper.updateIfChanged(sweeper);
         seenAt = currentPass == 0 && sweeper == 0 ? 0 : System.currentTimeMillis();
@@ -69,11 +69,11 @@ public class TrinityTrialsProxy extends Updatable.Auto implements eu.darkbot.api
                 costLootId = null;
                 return;
             }
-            secondsLeft = readInt(0x20);
-            building = readBoolean(0x24);
-            owned = readInt(0x2C);
+            secondsLeft = readInt(0x24);
+            building = readBoolean(0x2C);
+            owned = readInt(0x20);
             price = readInt(0x34);
-            level = readInt(0x38);
+            level = readInt(0x28);
             maxLevel = readBoolean(0x40);
             costLootId = readString(0x48);
         }
